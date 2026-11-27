@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SideM ランダムアイドル</title>
+<style>
+body {
+  background: #f5f5fa;
+  color: #333;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 60px 20px;
+}
+h1 { font-size: 24px; }
+button {
+  background: #5369a8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 18px 28px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h1>THE IDOLM@STER SideM</h1>
+<p>ランダムでアイドルのプロフィールへ！</p>
+<button onclick="goRandom()">ランダムに選ぶ！</button>
+
+<script>
+const idols = [
+"toma","shota","hokuto","teru","kaoru",
+"tsubasa","kei","rei","pierre","kyoji",
+"minori","yusuke","kyosuke","hideo","ryu",
+"seiji","kirio","kuro","shoma","shiki",
+"hayato","jun","haruna","natsuki","suzaku",
+"genbu","asselin","makio","yukihiro","soichiro",
+"saki","nao","shiro","kanon","michio",
+"jiro","rui","takeru","michiru","ren",
+"ryo","kazuki","daigo","sora","amehiko",
+"chris","shu","momohito","eishin"
+];
+
+function goRandom() {
+  const idol = idols[Math.floor(Math.random() * idols.length)];
+  location.href = "https://idolmaster-official.jp/sidem/idol/" + idol;
+}
+</script>
+</body>
+</html>
