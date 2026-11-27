@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SideM 49人ランダム</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(145deg,#eaf4ff,#f6edff); color: #27334a; }
+  main { width: min(100%, 460px); text-align: center; padding: 30px 24px; border-radius: 26px;
+    background: rgba(255,255,255,.9); box-shadow: 0 14px 45px rgba(56,75,115,.12); }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; }
+  p { color: #65738b; margin: 8px 0 20px; }
+  .result { min-height: 130px; display: grid; place-items: center; padding: 18px; margin: 18px 0;
+    border-radius: 18px; background: #f1f6ff; border: 1px solid #dbe8ff; }
+  #idol { font-size: 1.75rem; font-weight: 750; line-height: 1.35; }
+  #unit { color: #71809a; margin-top: 6px; }
+  button, a { border: 0; border-radius: 999px; padding: 13px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+  button { background: #587fce; color: white; width: 100%; }
+  a { display: inline-block; margin-top: 12px; background: #e7eefb; color: #365c9c; }
+  .note { font-size: .82rem; margin-top: 18px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎲 SideM アイドルランダム</h1>
+  <p>49人の中から、あなたの今日のアイドルを抽選！</p>
+  <div class="result" aria-live="polite">
+    <div><div id="idol">ボタンを押して抽選！</div><div id="unit"></div></div>
+  </div>
+  <button id="draw">抽選して公式プロフィール一覧へ</button>
+  <a href="https://idolmaster-official.jp/sidem/idol" target="_blank" rel="noopener">SideM公式アイドル一覧 ↗</a>
+  <p class="note">※抽選結果を表示後、同じタブでSideM公式アイドル一覧へ移動します。個人プロフィールへの直接リンクは未確認のため、一覧から選んでください。</p>
+</main>
+<script>
+const idols = [
+  ["天ヶ瀬 冬馬","Jupiter"],["御手洗 翔太","Jupiter"],["伊集院 北斗","Jupiter"],
+  ["天道 輝","DRAMATIC STARS"],["桜庭 薫","DRAMATIC STARS"],["柏木 翼","DRAMATIC STARS"],
+  ["都築 圭","Altessimo"],["神楽 麗","Altessimo"],
+  ["鷹城 恭二","Beit"],["ピエール","Beit"],["渡辺 みのり","Beit"],
+  ["蒼井 悠介","W"],["蒼井 享介","W"],
+  ["握野 英雄","FRAME"],["木村 龍","FRAME"],["信玄 誠司","FRAME"],
+  ["猫柳 キリオ","彩"],["華村 翔真","彩"],["清澄 九郎","彩"],
+  ["秋山 隼人","High×Joker"],["冬美 旬","High×Joker"],["榊 夏来","High×Joker"],["若里 春名","High×Joker"],["伊瀬谷 四季","High×Joker"],
+  ["紅井 朱雀","神速一魂"],["黒野 玄武","神速一魂"],
+  ["神谷 幸広","Café Parade"],["東雲 荘一郎","Café Parade"],["アスラン＝BBⅡ世","Café Parade"],["卯月 巻緒","Café Parade"],["水嶋 咲","Café Parade"],
+  ["岡村 直央","もふもふえん"],["橘 志狼","もふもふえん"],["姫野 かのん","もふもふえん"],
+  ["硲 道夫","S.E.M"],["舞田 類","S.E.M"],["山下 次郎","S.E.M"],
+  ["大河 タケル","THE 虎牙道"],["円城寺 道流","THE 虎牙道"],["牙崎 漣","THE 虎牙道"],
+  ["秋月 涼","F-LAGS"],["九十九 一希","F-LAGS"],["兜 大吾","F-LAGS"],
+  ["葛之葉 雨彦","Legenders"],["北村 想楽","Legenders"],["古論 クリス","Legenders"],
+  ["天峰 秀","C.FIRST"],["花園 百々人","C.FIRST"],["眉見 鋭心","C.FIRST"]
+];
+const btn = document.getElementById('draw');
+btn.addEventListener('click', () => {
+  const pick = idols[Math.floor(Math.random() * idols.length)];
+  document.getElementById('idol').textContent = pick[0];
+  document.getElementById('unit').textContent = pick[1];
+  window.location.href = 'https://idolmaster-official.jp/sidem/idol';
+});
+</script>
+</body>
+</html>
